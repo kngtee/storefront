@@ -11,7 +11,10 @@ export const auth = betterAuth({
   }),
   baseURL: process.env.BETTER_AUTH_URL,
   // BETTER_AUTH_URL and NEXT_PUBLIC_APP_URL are trusted automatically; add extras here.
-  trustedOrigins: ["https://storefrontng.netlify.app"],
+  trustedOrigins: (process.env.BETTER_AUTH_TRUSTED_ORIGINS ?? "")
+    .split(",")
+    .map((o) => o.trim())
+    .filter(Boolean),
   emailAndPassword: { enabled: true, minPasswordLength: 8 },
   session: { expiresIn: 60 * 60 * 24 * 30, updateAge: 60 * 60 * 24 },
   plugins: [nextCookies()],
