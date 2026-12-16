@@ -24,6 +24,14 @@ export default async function ManageLayout({
     .where(and(eq(products.shopId, m.shop.id), eq(products.status, "pending")));
 
   const base = `/manage/${slug}`;
+  const initials = (name: string) =>
+    name
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((part) => part[0]!.toUpperCase())
+      .join("");
+
   const items = [
     { href: base, label: "Today", show: true },
     { href: `${base}/sales`, label: "Sales", show: m.can("sales.record") || m.can("money.view") },
@@ -45,11 +53,8 @@ export default async function ManageLayout({
 
   return (
     <div className="flex min-h-dvh flex-wrap items-start">
-      <aside className="sticky top-0 h-dvh flex-[0_0_240px] overflow-y-auto bg-surface px-4 py-5 shadow-[1px_0_0_var(--line)] max-[900px]:static max-[900px]:h-auto max-[900px]:w-full max-[900px]:flex-none max-[900px]:overflow-visible">
-        <div className="flex items-start justify-between gap-3 max-[900px]:px-1">
-          <p className="font-sign text-[1.625rem] leading-none">{m.shop.name}</p>
-          <SignOutButton />
-        </div>
+      <aside className="sticky top-0 flex h-dvh flex-[0_0_240px] flex-col overflow-y-auto bg-surface px-4 py-5 shadow-[1px_0_0_var(--line)] max-[900px]:static max-[900px]:h-auto max-[900px]:w-full max-[900px]:flex-none max-[900px]:overflow-visible">
+        <p className="font-sign text-[1.625rem] leading-none max-[900px]:px-1">{m.shop.name}</p>
         <Link
           className="mt-2 inline-flex min-h-11 items-center text-step--1"
           href={`/${slug}`}
@@ -61,10 +66,23 @@ export default async function ManageLayout({
         <div className="mt-4 max-[900px]:mt-3">
           <SideNav items={items.map(({ href, label, extra }) => ({ href, label, extra }))} />
         </div>
-        <p className="mt-6 text-step--1 text-muted max-[900px]:hidden">
-          Signed in as <b className="font-semibold text-text">{m.member.displayName}</b>,{" "}
-          {m.role.name.toLowerCase()}
-        </p>
+        <div className="mt-auto flex items-center gap-3 pt-6 max-[900px]:hidden">
+          <span
+            aria-hidden="true"
+            className="flex size-11 shrink-0 items-center justify-center rounded-full bg-accent-soft font-semibold text-accent"
+          >
+            {initials(m.member.displayName)}
+          </span>
+          <span className="min-w-0 flex-1 leading-tight">
+            <span className="block truncate text-step--1 font-semibold text-text">
+              {m.member.displayName}
+            </span>
+            <span className="block truncate text-step--1 text-muted">
+              {m.role.name.toLowerCase()}
+            </span>
+          </span>
+          <SignOutButton />
+        </div>
       </aside>
       <main className="min-w-0 flex-1 px-[clamp(var(--s-4),4vw,var(--s-7))] pt-6 pb-7 max-[900px]:w-full max-[900px]:flex-none">
         {children}
