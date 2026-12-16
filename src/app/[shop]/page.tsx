@@ -89,7 +89,9 @@ export default async function Storefront({
                     {window.map((item) => (
                       <Link key={item.id} href={`/${shop.slug}/p/${item.slug}`} className={styles.windowItem}>
                         <Photo path={item.imagePath} alt={item.name} />
-                        <span>{item.name}</span>
+                        <span className={styles.windowName} title={item.name}>
+                          {item.name}
+                        </span>
                         <Price item={item} size="lg" />
                       </Link>
                     ))}

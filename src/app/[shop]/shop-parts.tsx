@@ -39,13 +39,19 @@ export function ShelfCard({ shop, item }: { shop: string; item: ShelfItem }) {
   return (
     <div className={styles.card}>
       <Link href={href} className={styles.cardLink}>
-        <Photo path={item.imagePath} alt={item.name} />
-        <span className={styles.cardName}>{item.name}</span>
+        <span className={styles.photoWrap}>
+          <Photo path={item.imagePath} alt={item.name} />
+          {item.stock > 0 && item.stock <= 3 ? (
+            <span className={styles.lowStock}>Only {item.stock} left</span>
+          ) : null}
+        </span>
+        <span className={styles.cardName} title={item.name}>
+          {item.name}
+        </span>
       </Link>
       <span className={styles.tag}>
         <Price item={item} />
       </span>
-      {item.stock > 0 && item.stock <= 3 ? <span className="status status-bad">Only {item.stock} left</span> : null}
       <AddButton item={{ id: item.id, name: item.name, nowKobo: item.nowKobo, max: item.stock }} />
     </div>
   );
