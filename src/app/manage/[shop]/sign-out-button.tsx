@@ -19,7 +19,7 @@ export function SignOutButton() {
   return (
     <button
       type="button"
-      className="mx-3 mt-2 inline-flex min-h-11 cursor-pointer items-center rounded-2 border border-line bg-transparent px-3 text-step--1 text-text hover:bg-bg disabled:cursor-default disabled:opacity-60"
+      className="inline-flex min-h-11 cursor-pointer items-center rounded-2 border border-line bg-transparent px-3 text-step--1 whitespace-nowrap text-text hover:bg-bg disabled:cursor-default disabled:opacity-60"
       onClick={onClick}
       disabled={busy}
     >

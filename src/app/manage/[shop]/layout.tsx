@@ -45,22 +45,28 @@ export default async function ManageLayout({
 
   return (
     <div className="flex min-h-dvh flex-wrap items-start">
-      <aside className="sticky top-0 h-dvh flex-[0_0_240px] overflow-y-auto bg-surface px-4 py-5 shadow-[1px_0_0_var(--line)] max-[900px]:static max-[900px]:h-auto max-[900px]:flex-[1_1_100%] max-[900px]:overflow-visible">
-        <p className="px-3 font-sign text-[1.625rem] leading-none">{m.shop.name}</p>
-        <Link
-          className="mx-3 my-1 inline-flex min-h-11 items-center text-step--1"
-          href={`/${slug}`}
-        >
-          View my shop
-        </Link>
-        <SideNav items={items.map(({ href, label, extra }) => ({ href, label, extra }))} />
-        <p className="mt-6 px-3 text-step--1 text-muted max-[900px]:hidden">
+      <aside className="sticky top-0 h-dvh flex-[0_0_240px] overflow-y-auto bg-surface px-4 py-5 shadow-[1px_0_0_var(--line)] max-[900px]:static max-[900px]:h-auto max-[900px]:w-full max-[900px]:flex-none max-[900px]:overflow-visible">
+        <div className="flex items-center justify-between gap-3 max-[900px]:px-1">
+          <p className="font-sign text-[1.625rem] leading-none">{m.shop.name}</p>
+          <div className="flex items-center gap-2 max-[900px]:shrink-0">
+            <Link
+              className="inline-flex min-h-11 items-center text-step--1"
+              href={`/${slug}`}
+            >
+              View my shop
+            </Link>
+            <SignOutButton />
+          </div>
+        </div>
+        <div className="mt-4 max-[900px]:mt-3">
+          <SideNav items={items.map(({ href, label, extra }) => ({ href, label, extra }))} />
+        </div>
+        <p className="mt-6 text-step--1 text-muted max-[900px]:hidden">
           Signed in as <b className="font-semibold text-text">{m.member.displayName}</b>,{" "}
           {m.role.name.toLowerCase()}
         </p>
-        <SignOutButton />
       </aside>
-      <main className="min-w-0 flex-1 px-[clamp(var(--s-4),4vw,var(--s-7))] pt-6 pb-7">
+      <main className="min-w-0 flex-1 px-[clamp(var(--s-4),4vw,var(--s-7))] pt-6 pb-7 max-[900px]:w-full max-[900px]:flex-none">
         {children}
       </main>
     </div>
