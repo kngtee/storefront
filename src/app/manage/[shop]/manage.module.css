@@ -1,0 +1,113 @@
+.shell {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  min-height: 100dvh;
+}
+.aside {
+  flex: 0 0 240px;
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  overflow-y: auto;
+  background: var(--surface);
+  box-shadow: 1px 0 0 var(--line);
+  padding: var(--s-5) var(--s-4);
+}
+.shopName {
+  font-family: var(--font-sign);
+  font-size: 1.625rem;
+  line-height: 1;
+  padding: 0 var(--s-3);
+}
+.viewShop {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: var(--s-1) var(--s-3) var(--s-4);
+  font-size: var(--step--1);
+}
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--s-3);
+  border-radius: var(--r-2);
+  text-decoration: none;
+  font-size: 0.9375rem;
+  transition: background-color var(--t-fast) var(--ease);
+}
+.nav a:hover {
+  background: var(--bg);
+  color: var(--text);
+}
+.nav a[aria-current="page"] {
+  background: var(--accent-soft);
+  font-weight: 600;
+}
+.navExtra {
+  margin-left: auto;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+.who {
+  margin-top: var(--s-6);
+  padding: 0 var(--s-3);
+  font-size: var(--step--1);
+  color: var(--text-muted);
+}
+.who b {
+  color: var(--text);
+  font-weight: 600;
+}
+.signOut {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: var(--s-2) var(--s-3) 0;
+  padding: 0 var(--s-3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-2);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--step--1);
+  cursor: pointer;
+}
+.signOut:hover {
+  background: var(--bg);
+}
+.signOut:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.main {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: var(--s-6) clamp(var(--s-4), 4vw, var(--s-7)) var(--s-7);
+}
+@media (max-width: 900px) {
+  .aside {
+    position: static;
+    height: auto;
+    overflow: visible;
+    flex: 1 1 100%;
+  }
+  .nav {
+    flex-direction: row;
+    overflow-x: auto;
+    gap: var(--s-1);
+  }
+  .nav a {
+    flex: none;
+  }
+  .who {
+    display: none;
+  }
+}

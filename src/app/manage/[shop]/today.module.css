@@ -1,0 +1,83 @@
+.figures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-5);
+  max-width: 72rem;
+}
+.anchor {
+  flex: 3 1 340px;
+  background: var(--surface);
+  border-radius: var(--r-3);
+  padding: var(--s-6);
+  display: grid;
+  gap: var(--s-3);
+  align-content: start;
+}
+.big {
+  font-size: clamp(2.5rem, 6vw, 3.5rem);
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.label {
+  font-size: var(--step-0);
+  color: var(--text-muted);
+}
+.month {
+  flex: 2 1 280px;
+  background: var(--surface);
+  border-radius: var(--r-3);
+  padding: var(--s-5) var(--s-6);
+  display: grid;
+  gap: var(--s-2);
+  align-content: start;
+}
+.month table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.month th {
+  text-align: left;
+  font-weight: 400;
+  padding: 6px 0;
+}
+.month td {
+  text-align: right;
+}
+.month tfoot th,
+.month tfoot td {
+  font-weight: 600;
+  border-top: 1px solid var(--text);
+  padding-top: 10px;
+}
+.block {
+  margin-top: var(--s-7);
+  max-width: 72rem;
+  display: grid;
+  gap: var(--s-3);
+}
+.h2 {
+  font-size: var(--step-2);
+}
+.todo {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: var(--surface);
+  border-radius: var(--r-3);
+}
+.todo li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s-2) var(--s-4);
+  padding: var(--s-3) var(--s-5);
+}
+.todo li + li {
+  border-top: 1px solid var(--line);
+}
+.todo b {
+  font-weight: 600;
+}
