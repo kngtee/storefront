@@ -5,6 +5,7 @@ import { db } from "@/db";
 import { customers, deliveries, orderItems, orders } from "@/db/schema";
 import { DeliveryStatus, OrderStatus } from "@/components/OrderStatus";
 import { PageHead } from "@/components/PageHead";
+import { PendingButton } from "@/components/PendingButton";
 import { formatNaira } from "@/lib/money";
 import { when } from "@/lib/words";
 import { moveOrder } from "@/server/actions/sales";
@@ -12,7 +13,10 @@ import { getMembership } from "@/server/membership";
 
 export const metadata = { title: "Order" };
 
-const STEPS: Record<string, { to: string; label: string; perm: "sales.record" | "deliveries.update"; style?: string }[]> = {
+const STEPS: Record<
+  string,
+  { to: string; label: string; perm: "sales.record" | "deliveries.update"; style?: "primary" | "secondary" }[]
+> = {
   placed: [{ to: "paid", label: "Mark as paid", perm: "sales.record" }],
   paid: [
     { to: "packed", label: "Mark as packed", perm: "deliveries.update" },
@@ -118,14 +122,16 @@ export default async function OrderPage({
               <form key={s.to} action={moveOrder}>
                 {hidden}
                 <input type="hidden" name="to" value={s.to} />
-                <button type="submit" className={`btn btn-${s.style ?? "primary"}`}>{s.label}</button>
+                <PendingButton pending="Saving…" name="to" value={s.to} variant={s.style ?? "primary"}>
+        {s.label}
+      </PendingButton>
               </form>
             ))}
             {["placed", "paid", "packed"].includes(o.status) && m.can("sales.record") ? (
               <form action={moveOrder}>
                 {hidden}
                 <input type="hidden" name="to" value="cancelled" />
-                <button type="submit" className="btn btn-danger">Cancel order</button>
+                <PendingButton pending="Cancelling…" variant="danger" name="to" value="cancelled">Cancel order</PendingButton>
               </form>
             ) : null}
           </div>

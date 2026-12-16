@@ -5,6 +5,7 @@ import { db } from "@/db";
 import { customers, deliveries, members, orders, roles } from "@/db/schema";
 import { DeliveryStatus } from "@/components/OrderStatus";
 import { PageHead } from "@/components/PageHead";
+import { PendingButton } from "@/components/PendingButton";
 import { formatNaira } from "@/lib/money";
 import { updateDelivery } from "@/server/actions/deliveries";
 import { getMembership } from "@/server/membership";
@@ -94,20 +95,22 @@ export default async function DeliveriesPage({
                             {riders.map((r) => <option key={r.id} value={r.id}>{r.name}</option>)}
                           </select>
                         </div>
-                        <button className="btn btn-quiet" type="submit">Assign</button>
+                        <PendingButton pending="Assigning…" variant="quiet" small name="step" value="assign">
+              Assign
+            </PendingButton>
                       </form>
                     ) : null}
                     {d.status === "assigned" || d.status === "waiting" ? (
-                      <form action={updateDelivery}>{hidden}<input type="hidden" name="step" value="left" /><button className="btn btn-secondary" type="submit">Left the shop</button></form>
+                      <form action={updateDelivery}>{hidden}<input type="hidden" name="step" value="left" /><PendingButton pending="Saving…" variant="secondary" small name="step" value="left">Left the shop</PendingButton></form>
                     ) : null}
                     {d.status === "on_the_way" ? (
                       <>
-                        <form action={updateDelivery}>{hidden}<input type="hidden" name="step" value="delivered" /><button className="btn btn-primary" type="submit">{o.paidAt ? "Delivered" : "Delivered and paid"}</button></form>
-                        <form action={updateDelivery}>{hidden}<input type="hidden" name="step" value="failed" /><button className="btn btn-quiet" type="submit">Couldn’t deliver</button></form>
+                        <form action={updateDelivery}>{hidden}<input type="hidden" name="step" value="delivered" /><PendingButton pending="Saving…" name="step" value="delivered">{o.paidAt ? "Delivered" : "Delivered and paid"}</PendingButton></form>
+                        <form action={updateDelivery}>{hidden}<input type="hidden" name="step" value="failed" /><PendingButton pending="Saving…" variant="quiet" small name="step" value="failed">Couldn’t deliver</PendingButton></form>
                       </>
                     ) : null}
                     {d.status === "failed" ? (
-                      <form action={updateDelivery}>{hidden}<input type="hidden" name="step" value="retry" /><button className="btn btn-secondary" type="submit">Try again</button></form>
+                      <form action={updateDelivery}>{hidden}<input type="hidden" name="step" value="retry" /><PendingButton pending="Saving…" variant="secondary" small name="step" value="retry">Try again</PendingButton></form>
                     ) : null}
                   </div>
                 ) : null}

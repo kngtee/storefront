@@ -6,6 +6,7 @@ import { db } from "@/db";
 import { linkVisits, members, products, stockMovements } from "@/db/schema";
 import { ActionForm, Field, SubmitButton } from "@/components/ActionForm";
 import { PageHead } from "@/components/PageHead";
+import { PendingButton } from "@/components/PendingButton";
 import { ProductStatus } from "@/components/StatusWord";
 import { formatNaira } from "@/lib/money";
 import { SOURCE_NAME, STOCK_REASON, when } from "@/lib/words";
@@ -126,7 +127,7 @@ export default async function ProductPage({
               <h2 id="review-h" style={{ fontSize: "var(--step-2)" }}>Waiting for your approval</h2>
               <form action={approveProduct}>
                 {hidden}
-                <button className="btn btn-primary" type="submit">Approve and put on the shelves</button>
+                <PendingButton pending="Putting on the shelves…">Approve and put on the shelves</PendingButton>
               </form>
               <ActionForm action={sendBackProduct}>
                 {hidden}
@@ -154,13 +155,13 @@ export default async function ProductPage({
             {(p.status === "draft" || p.status === "rejected") && m.can("products.edit") ? (
               <form action={submitForReview}>
                 {hidden}
-                <button className="btn btn-secondary" type="submit">Send for approval</button>
+                <PendingButton pending="Sending…" variant="secondary">Send for approval</PendingButton>
               </form>
             ) : null}
             {p.status === "approved" && m.can("products.approve") ? (
               <form action={takeOffShelves}>
                 {hidden}
-                <button className="btn btn-danger" type="submit">Take it off the shelves</button>
+                <PendingButton pending="Taking off…" variant="danger">Take it off the shelves</PendingButton>
               </form>
             ) : null}
           </div>

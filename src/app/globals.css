@@ -322,6 +322,12 @@ select {
 .btn-danger:hover {
   background: var(--danger-soft);
 }
+/* Smaller button for tight spots like table rows. */
+.btn-sm {
+  min-height: 34px;
+  padding: 0 var(--s-3);
+  font-size: var(--step--1);
+}
 .btn-stack {
   display: grid;
 }
@@ -380,7 +386,8 @@ input[type="file"]::file-selector-button {
   color: var(--text-muted);
 }
 .hint {
-  font-size: var(--step--1);
+  font-size: 0.8125rem;
+  line-height: 1.35;
   color: var(--text-muted);
 }
 input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),

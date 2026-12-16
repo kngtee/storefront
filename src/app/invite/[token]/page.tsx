@@ -3,6 +3,7 @@ import { and, eq } from "drizzle-orm";
 import { notFound, redirect } from "next/navigation";
 import { db } from "@/db";
 import { members, roles, shops } from "@/db/schema";
+import { PendingButton } from "@/components/PendingButton";
 import { requireUser } from "@/server/session";
 import styles from "../../auth.module.css";
 
@@ -43,9 +44,7 @@ export default async function AcceptInvite({ params }: { params: Promise<{ token
         You’ve been added as <b>{row.role.name}</b>. You’ll be signed in as {user.email}.
       </p>
       <form action={accept}>
-        <button className="btn btn-primary" type="submit">
-          Join the shop
-        </button>
+        <PendingButton pending="Joining…">Join the shop</PendingButton>
       </form>
     </main>
   );

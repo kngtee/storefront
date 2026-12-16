@@ -84,11 +84,6 @@ export function Field(props: FieldProps) {
         {props.label}
         {props.required ? null : <span className="optional"> (optional)</span>}
       </label>
-      {props.hint ? (
-        <p id={`${id}-hint`} className="hint">
-          {props.hint}
-        </p>
-      ) : null}
       {props.as === "textarea" ? (
         <textarea key={resetKey} {...common} rows={4} placeholder={props.placeholder} />
       ) : props.as === "select" ? (
@@ -116,6 +111,11 @@ export function Field(props: FieldProps) {
           />
         </div>
       )}
+      {props.hint ? (
+        <p id={`${id}-hint`} className="hint">
+          {props.hint}
+        </p>
+      ) : null}
       {error ? (
         <p id={`${id}-err`} className="field-error">
           {error}

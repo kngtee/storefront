@@ -3,6 +3,7 @@ import { and, asc, count, desc, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { aisles, members, products } from "@/db/schema";
 import { PageHead } from "@/components/PageHead";
+import { PendingButton } from "@/components/PendingButton";
 import { ProductStatus } from "@/components/StatusWord";
 import { Thumb } from "@/components/Thumb";
 import { formatNaira } from "@/lib/money";
@@ -124,13 +125,13 @@ export default async function ProductsPage({
                   </td>
                   <td className="right">
                     {p.status === "pending" && m.can("products.approve") ? (
-                      <div style={{ display: "flex", gap: 8, justifyContent: "flex-end", flexWrap: "wrap" }}>
+                      <div style={{ display: "flex", gap: 6, justifyContent: "flex-end", flexWrap: "wrap" }}>
                         <form action={approveProduct}>
                           <input type="hidden" name="$shop" value={slug} />
                           <input type="hidden" name="$id" value={p.id} />
-                          <button className="btn btn-secondary" type="submit">Approve</button>
+                          <PendingButton pending="Approving…" variant="secondary" small>Approve</PendingButton>
                         </form>
-                        <Link className="btn btn-quiet" href={`/manage/${slug}/products/${p.id}#review`}>
+                        <Link className="btn btn-sm btn-quiet" href={`/manage/${slug}/products/${p.id}#review`}>
                           Send back
                         </Link>
                       </div>

@@ -4,6 +4,7 @@ import { db } from "@/db";
 import { discounts, products } from "@/db/schema";
 import { ActionForm, Field, SubmitButton } from "@/components/ActionForm";
 import { PageHead } from "@/components/PageHead";
+import { PendingButton } from "@/components/PendingButton";
 import { formatNaira } from "@/lib/money";
 import { day } from "@/lib/words";
 import { createDiscount, endDiscount } from "@/server/actions/discounts";
@@ -55,7 +56,7 @@ export default async function DiscountsPage({ params }: { params: Promise<{ shop
                         </td>
                         <td className="right">
                           {!ended ? (
-                            <form action={endDiscount}><input type="hidden" name="$shop" value={slug} /><input type="hidden" name="$id" value={d.id} /><button className="btn btn-quiet" type="submit">End it now</button></form>
+                            <form action={endDiscount}><input type="hidden" name="$shop" value={slug} /><input type="hidden" name="$id" value={d.id} /><PendingButton pending="Ending…" variant="quiet" small>End it now</PendingButton></form>
                           ) : null}
                         </td>
                       </tr>

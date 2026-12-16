@@ -5,6 +5,7 @@ import { db } from "@/db";
 import { ledger, suppliers } from "@/db/schema";
 import { ActionForm, Field, SubmitButton } from "@/components/ActionForm";
 import { PageHead } from "@/components/PageHead";
+import { PendingButton } from "@/components/PendingButton";
 import { formatNaira } from "@/lib/money";
 import { EXPENSE_CATEGORIES, INCOME_CATEGORIES, day } from "@/lib/words";
 import { addEntry, markPaid } from "@/server/actions/money";
@@ -98,7 +99,7 @@ export default async function MoneyPage({
                           <td className="right num">{formatNaira(e.amountKobo)}</td>
                           <td className="right">
                             {m.can("money.record") ? (
-                              <form action={markPaid}><input type="hidden" name="$shop" value={slug} /><input type="hidden" name="$id" value={e.id} /><button className="btn btn-quiet" type="submit">Mark paid</button></form>
+                              <form action={markPaid}><input type="hidden" name="$shop" value={slug} /><input type="hidden" name="$id" value={e.id} /><PendingButton pending="Saving…" variant="quiet" small>Mark paid</PendingButton></form>
                             ) : null}
                           </td>
                         </tr>

@@ -4,6 +4,7 @@ import { db } from "@/db";
 import { members, roles } from "@/db/schema";
 import { ActionForm, Field, SubmitButton } from "@/components/ActionForm";
 import { PageHead } from "@/components/PageHead";
+import { PendingButton } from "@/components/PendingButton";
 import { PERMISSIONS } from "@/lib/permissions";
 import { APP_URL } from "@/lib/urls";
 import { addRole, changeWorkerRole, inviteWorker, removeWorker, saveRolePermissions } from "@/server/actions/workers";
@@ -55,7 +56,7 @@ export default async function WorkersPage({ params }: { params: Promise<{ shop: 
                             <select id={`role-${mem.id}`} name="roleId" defaultValue={role.id}>
                               {assignable.map((r) => <option key={r.id} value={r.id}>{r.name}</option>)}
                             </select>
-                            <button className="btn btn-quiet" type="submit">Change</button>
+                            <PendingButton pending="Saving…" variant="quiet" small>Change</PendingButton>
                           </form>
                         )}
                       </td>
@@ -69,7 +70,7 @@ export default async function WorkersPage({ params }: { params: Promise<{ shop: 
                       </td>
                       <td className="right">
                         {!self && !role.isOwner ? (
-                          <form action={removeWorker}>{hidden(mem.id)}<button className="btn btn-danger" type="submit">Remove</button></form>
+                          <form action={removeWorker}>{hidden(mem.id)}<PendingButton pending="Removing…" variant="danger" small>Remove</PendingButton></form>
                         ) : null}
                       </td>
                     </tr>
