@@ -46,20 +46,18 @@ export default async function ManageLayout({
   return (
     <div className="flex min-h-dvh flex-wrap items-start">
       <aside className="sticky top-0 h-dvh flex-[0_0_240px] overflow-y-auto bg-surface px-4 py-5 shadow-[1px_0_0_var(--line)] max-[900px]:static max-[900px]:h-auto max-[900px]:w-full max-[900px]:flex-none max-[900px]:overflow-visible">
-        <div className="flex items-center justify-between gap-3 max-[900px]:px-1">
+        <div className="flex items-start justify-between gap-3 max-[900px]:px-1">
           <p className="font-sign text-[1.625rem] leading-none">{m.shop.name}</p>
-          <div className="flex items-center gap-2 max-[900px]:shrink-0">
-            <Link
-              className="inline-flex min-h-11 items-center text-step--1"
-              href={`/${slug}`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              View my shop
-            </Link>
-            <SignOutButton />
-          </div>
+          <SignOutButton />
         </div>
+        <Link
+          className="mt-2 inline-flex min-h-11 items-center text-step--1"
+          href={`/${slug}`}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          View my shop
+        </Link>
         <div className="mt-4 max-[900px]:mt-3">
           <SideNav items={items.map(({ href, label, extra }) => ({ href, label, extra }))} />
         </div>
