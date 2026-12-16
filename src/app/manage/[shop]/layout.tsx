@@ -53,7 +53,7 @@ export default async function ManageLayout({
 
   return (
     <div className="flex min-h-dvh flex-wrap items-start">
-      <aside className="sticky top-0 flex h-dvh flex-[0_0_240px] flex-col overflow-y-auto bg-surface px-4 py-5 shadow-[1px_0_0_var(--line)] max-[900px]:static max-[900px]:h-auto max-[900px]:w-full max-[900px]:flex-none max-[900px]:overflow-visible">
+      <aside className="sticky top-0 flex h-dvh flex-[0_0_240px] flex-col overflow-y-auto no-scrollbar bg-surface px-4 py-5 shadow-[1px_0_0_var(--line)] max-[900px]:static max-[900px]:h-auto max-[900px]:w-full max-[900px]:flex-none max-[900px]:overflow-visible">
         <p className="font-sign text-[1.625rem] leading-none max-[900px]:px-1">{m.shop.name}</p>
         <Link
           className="mt-2 inline-flex min-h-11 items-center text-step--1"
