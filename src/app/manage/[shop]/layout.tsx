@@ -52,6 +52,8 @@ export default async function ManageLayout({
             <Link
               className="inline-flex min-h-11 items-center text-step--1"
               href={`/${slug}`}
+              target="_blank"
+              rel="noopener noreferrer"
             >
               View my shop
             </Link>
