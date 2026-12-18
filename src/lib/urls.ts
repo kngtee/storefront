@@ -13,6 +13,14 @@ export function prettyUrl(url: string) {
   return url.replace(/^https?:\/\//, "");
 }
 
+// Set when the photo bucket is public_read: images are then read straight from
+// object storage instead of going through the /uploads route. The endpoint and
+// bucket name are not secrets; the S3 credential stays server-side.
+const S3_ENDPOINT = (process.env.NEXT_PUBLIC_S3_ENDPOINT ?? "").replace(/\/$/, "");
+const S3_BUCKET = process.env.NEXT_PUBLIC_S3_BUCKET ?? "";
+
 export function imageUrl(rel: string | null | undefined): string | null {
-  return rel ? `/uploads/${rel}` : null;
+  if (!rel) return null;
+  if (S3_ENDPOINT && S3_BUCKET) return `${S3_ENDPOINT}/${S3_BUCKET}/${rel}`;
+  return `/uploads/${rel}`;
 }
