@@ -62,7 +62,9 @@ export async function readImage(key: string): Promise<{ body: Buffer; type: stri
     const bytes = (await res.Body?.transformToByteArray()) ?? null;
     if (!bytes) return null;
     return { body: Buffer.from(bytes), type };
-  } catch {
+  } catch (err) {
+    // Surface the real reason in the function logs instead of a bare 404.
+    console.error("[storage] readImage failed", { bucket: BUCKET, key, err });
     return null;
   }
 }
