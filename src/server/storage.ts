@@ -59,8 +59,24 @@ export async function readImage(key: string): Promise<{ body: Buffer; type: stri
   if (!type) return null;
   try {
     const res = await s3().send(new GetObjectCommand({ Bucket: BUCKET, Key: key }));
-    const bytes = (await res.Body?.transformToByteArray()) ?? null;
-    if (!bytes) return null;
+    const body = res.Body;
+    if (!body) {
+      console.error("[storage] readImage got no body", { bucket: BUCKET, key });
+      return null;
+    }
+    // The SDK hands back a stream in most runtimes; keep the other shapes working too.
+    const bytes =
+      typeof body.transformToByteArray === "function"
+        ? await body.transformToByteArray()
+        : body instanceof Uint8Array
+          ? body
+          : Buffer.isBuffer(body)
+            ? new Uint8Array(body)
+            : await new Response(body as Blob).arrayBuffer().then((b) => new Uint8Array(b));
+    if (bytes.byteLength === 0) {
+      console.error("[storage] readImage got an empty object", { bucket: BUCKET, key });
+      return null;
+    }
     return { body: Buffer.from(bytes), type };
   } catch (err) {
     // Surface the real reason in the function logs instead of a bare 404.
